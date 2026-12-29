@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lộ trình học tiếng Nhật · Thuyết trình 14/2</title>
+<style>
+  :root{--bg:#f7f5f0;--card:#fff;--ink:#1f2933;--muted:#6b7280;--line:#e5e1d8;--accent:#c0392b;--accent2:#1f6f8b;--done:#2e8b57;}
+  @media (prefers-color-scheme:dark){:root{--bg:#16181c;--card:#1f2228;--ink:#e8e6e1;--muted:#9aa0a6;--line:#33373e;--accent:#e06656;--accent2:#5fb0cc;--done:#5cbf86;}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+  main{max-width:880px;margin:0 auto;padding:20px 16px 60px}
+  h1{font-size:1.6rem;margin:.2em 0 .1em}
+  h2{font-size:1.2rem;margin:0 0 .6em;color:var(--accent2)}
+  .sub{color:var(--muted);margin:0 0 1em}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+  .stats{display:flex;gap:12px;flex-wrap:wrap}
+  .stat{flex:1;min-width:140px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .stat b{display:block;font-size:1.6rem;color:var(--accent)}
+  .stat span{color:var(--muted);font-size:.9rem}
+  .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;background:var(--done);width:0;transition:width .3s}
+  nav{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+  nav a{font-size:.85rem;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--card)}
+  .phase{border-left:4px solid var(--accent2)}
+  .phase.now{border-left-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}
+  .phase h3{margin:0;font-size:1.05rem}
+  .phase .when{color:var(--muted);font-size:.9rem;margin-bottom:8px}
+  .tag{font-size:.75rem;background:var(--accent);color:#fff;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:640px){.cols{grid-template-columns:1fr}}
+  .col h4{margin:.2em 0 .4em;font-size:.9rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  label.task{display:flex;gap:8px;align-items:flex-start;padding:4px 0;cursor:pointer}
+  label.task input{margin-top:5px;accent-color:var(--done);width:17px;height:17px;flex:none}
+  label.task.checked span{text-decoration:line-through;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .day{border:1px solid var(--line);border-radius:8px;padding:5px 2px;text-align:center;font-size:.8rem;cursor:pointer;user-select:none;background:var(--card);position:relative}
+  .day small{display:block;color:var(--muted);font-size:.65rem}
+  .day.on{background:var(--done);color:#fff;border-color:var(--done)}
+  .day.on small{color:#e9fff1}
+  .day.today{outline:2px solid var(--accent)}
+  .day.event{border-color:var(--accent);border-width:2px}
+  .day.pad{visibility:hidden}
+  .dow{text-align:center;font-size:.7rem;color:var(--muted)}
+  .p1{box-shadow:inset 0 -3px 0 #9fb8c9}.p2{box-shadow:inset 0 -3px 0 #e0b25a}.p3{box-shadow:inset 0 -3px 0 #8fbf8f}.p4{box-shadow:inset 0 -3px 0 #d98b8b}.p5{box-shadow:inset 0 -3px 0 #b48fd9}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:8px}
+  .legend i{display:inline-block;width:12px;height:4px;margin-right:4px;vertical-align:middle}
+  table{border-collapse:collapse;width:100%;font-size:.93rem}
+  th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.82rem}
+  .jp{font-size:1.05rem}
+  ruby rt{font-size:.6em;color:var(--muted)}
+  .vi{color:var(--muted);font-size:.88rem}
+  a{color:var(--accent2)}
+  .note{font-size:.88rem;color:var(--muted)}
+  button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+  <h1>🇯🇵 Lộ trình học tiếng Nhật</h1>
+  <p class="sub">Mục tiêu 1: thuyết trình business plan cá nóc bằng tiếng Nhật ngày <b>14/2/2027</b>. Mục tiêu 2: giao tiếp, giao lưu tự nhiên sau buổi thuyết trình.<br>Xuất phát điểm: từng có N2 (10 năm trước), quên phần lớn kanji.</p>
+
+  <div class="stats">
+    <div class="stat"><b id="countdown">–</b><span>ngày đến 14/2</span></div>
+    <div class="stat"><b id="dayPct">0%</b><span>số ngày đã học</span><div class="bar"><i id="dayBar"></i></div></div>
+    <div class="stat"><b id="taskPct">0%</b><span>việc đã xong</span><div class="bar"><i id="taskBar"></i></div></div>
+  </div>
+
+  <nav>
+    <a href="#rule">Nguyên tắc</a><a href="#cal">Lịch ngày</a><a href="#routine">Mỗi ngày</a><a href="#phases">5 giai đoạn</a><a href="#books">Giáo trình</a><a href="#vocab">Từ vựng ngành</a><a href="#phrases">Mẫu câu</a><a href="#after">Sau 14/2</a>
+  </nav>
+
+  <section class="card" id="rule">
+    <h2>3 nguyên tắc</h2>
+    <ol>
+      <li><b>Không ôn lại N2 từ đầu.</b> Viết kịch bản trước, rồi chỉ học từ và kanji có trong kịch bản (khoảng 300–500 từ, 150–250 kanji).</li>
+      <li><b>Kanji: đọc được là đủ, chưa cần viết.</b> Chỗ nào quên thì in kịch bản kèm furigana.</li>
+      <li><b>Hỏi đáp và buổi giao lưu mới là phần khó.</b> Phần trình bày học thuộc được. Còn hỏi đáp thì cần soạn trước câu trả lời và luyện phản xạ.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="cal">
+    <h2>Lịch học: bấm vào ngày đã học</h2>
+    <div class="grid" id="dowRow"></div>
+    <div class="grid" id="calGrid" style="margin-top:5px"></div>
+    <div class="legend">
+      <span><i style="background:#9fb8c9"></i>1 Khởi động</span><span><i style="background:#e0b25a"></i>2 Viết kịch bản</span><span><i style="background:#8fbf8f"></i>3 Học thuộc</span><span><i style="background:#d98b8b"></i>4 Q&amp;A, giao lưu</span><span><i style="background:#b48fd9"></i>5 Tổng duyệt</span>
+    </div>
+  </section>
+
+  <section class="card" id="routine">
+    <h2>Mỗi ngày (khoảng 1,5–2 giờ)</h2>
+    <table>
+      <tr><th>Thời lượng</th><th>Việc</th><th>Ghi chú</th></tr>
+      <tr><td>45–60 phút</td><td><b>Kịch bản thuyết trình</b></td><td>Làm theo việc của giai đoạn hiện tại</td></tr>
+      <tr><td>15 phút</td><td><b>Anki</b></td><td>Thẻ từ và kanji lấy từ kịch bản</td></tr>
+      <tr><td>10–15 phút</td><td><b>Shadowing</b></td><td>Lấy lại phản xạ nói và ngữ điệu</td></tr>
+      <tr><td>Lúc đi đường</td><td><b>Nghe thụ động</b></td><td>Podcast Nihongo con Teppei, NHK News Web Easy</td></tr>
+      <tr><td>1–2 buổi/tuần</td><td><b>Nói với người Nhật</b></td><td>italki hoặc đối tác Sora Pax: duyệt kịch bản + 15 phút nói tự do</td></tr>
+    </table>
+  </section>
+
+  <section id="phases">
+    <div class="card phase" data-start="2026-12-24" data-end="2026-12-31">
+      <h3>Giai đoạn 1 · Khởi động + chốt nội dung</h3>
+      <div class="when">24/12 – 31/12</div>
+      <div class="cols">
+        <div class="col"><h4>Thuyết trình</h4>
+          <label class="task"><input type="checkbox" data-id="p1a"><span>Trả lời 3 câu: bài dài bao lâu (có bao nhiêu phút Q&amp;A), người nghe là ai, đã có slide/plan tiếng Việt chưa</span></label>
+          <label class="task"><input type="checkbox" data-id="p1b"><span>Chốt nội dung và khung slide bằng tiếng Việt, theo khung pitch ở dưới</span></label>
+          <label class="task"><input type="checkbox" data-id="p1c"><span>Đặt lịch với giáo viên italki hoặc người Nhật sẽ duyệt kịch bản</span></label>
+        </div>
+        <div class="col"><h4>Giao tiếp</h4>
+          <label class="task"><input type="checkbox" data-id="p1d"><span>Mua/tải 日本語総まとめ N2 文法 và シャドーイング 中〜上級編</span></label>
+          <label class="task"><input type="checkbox" data-id="p1e"><span>Cài Anki, tạo bộ thẻ "Pitch cá nóc"</span></label>
+          <label class="task"><input type="checkbox" data-id="p1f"><span>Mỗi ngày 30 phút ôn ngữ pháp N2 + 15 phút nghe</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card phase" data-start="2027-01-01" data-end="2027-01-14">
+      <h3>Giai đoạn 2 · Viết kịch bản tiếng Nhật</h3>
+      <div class="when">1/1 – 14/1</div>
+      <div class="cols">
+        <div class="col"><h4>Thuyết trình</h4>
+          <label class="task"><input type="checkbox" data-id="p2a"><span>Viết kịch bản theo từng slide, câu ngắn và đơn giản (です／ます + kính ngữ cơ bản)</span></label>
+          <label class="task"><input type="checkbox" data-id="p2b"><span>Nhờ AI sửa bản nháp</span></label>
+          <label class="task"><input type="checkbox" data-id="p2c"><span>Người Nhật duyệt lần 1</span></label>
+          <label class="task"><input type="checkbox" data-id="p2d"><span>Lọc ra danh sách từ và kanji, đưa vào Anki</span></label>
+          <label class="task"><input type="checkbox" data-id="p2e"><span>In kịch bản kèm furigana</span></label>
+        </div>
+        <div class="col"><h4>Giao tiếp</h4>
+          <label class="task"><input type="checkbox" data-id="p2f"><span>Shadowing mỗi ngày (bài 1–5)</span></label>
+          <label class="task"><input type="checkbox" data-id="p2g"><span>Học kính ngữ kinh doanh: 弊社／御社, 〜させていただきます, 〜いただけますでしょうか</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card phase" data-start="2027-01-15" data-end="2027-01-31">
+      <h3>Giai đoạn 3 · Học thuộc + phát âm</h3>
+      <div class="when">15/1 – 31/1</div>
+      <div class="cols">
+        <div class="col"><h4>Thuyết trình</h4>
+          <label class="task"><input type="checkbox" data-id="p3a"><span>Học thuộc 2–3 slide mỗi ngày</span></label>
+          <label class="task"><input type="checkbox" data-id="p3b"><span>Dán kịch bản vào OJAD để kiểm ngữ điệu, đánh dấu chỗ lên xuống giọng</span></label>
+          <label class="task"><input type="checkbox" data-id="p3c"><span>Ghi âm từng slide, nghe lại và sửa tốc độ, chỗ ngắt</span></label>
+          <label class="task"><input type="checkbox" data-id="p3d"><span>Chạy trọn bài lần đầu, có bấm giờ</span></label>
+        </div>
+        <div class="col"><h4>Giao tiếp</h4>
+          <label class="task"><input type="checkbox" data-id="p3e"><span>Shadowing mỗi ngày</span></label>
+          <label class="task"><input type="checkbox" data-id="p3f"><span>1 buổi italki/tuần: nói tự do 15 phút</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card phase" data-start="2027-02-01" data-end="2027-02-09">
+      <h3>Giai đoạn 4 · Hỏi đáp + giao lưu + chạy thử</h3>
+      <div class="when">1/2 – 9/2</div>
+      <div class="cols">
+        <div class="col"><h4>Thuyết trình</h4>
+          <label class="task"><input type="checkbox" data-id="p4a"><span>Soạn khoảng 20 câu hỏi dễ gặp, mỗi câu có câu trả lời ngắn 2–3 câu</span></label>
+          <label class="task"><input type="checkbox" data-id="p4b"><span>Chạy thử trước người Nhật lần 1</span></label>
+          <label class="task"><input type="checkbox" data-id="p4c"><span>Chạy thử trước người Nhật lần 2, có bấm giờ và hỏi đáp</span></label>
+        </div>
+        <div class="col"><h4>Giao lưu (懇親会)</h4>
+          <label class="task"><input type="checkbox" data-id="p4d"><span>Tập 名刺交換 (trao và nhận danh thiếp)</span></label>
+          <label class="task"><input type="checkbox" data-id="p4e"><span>Tự giới thiệu 1 phút kiểu thân mật</span></label>
+          <label class="task"><input type="checkbox" data-id="p4f"><span>Soạn sẵn câu cho 5 chủ đề: đến Nhật thế nào, vì sao làm cá nóc, món Việt, hỏi về công việc của người kia, sở thích</span></label>
+          <label class="task"><input type="checkbox" data-id="p4g"><span>Luyện 相槌 và câu cứu nguy (xem mục Mẫu câu)</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card phase" data-start="2027-02-10" data-end="2027-02-14">
+      <h3>Giai đoạn 5 · Tổng duyệt</h3>
+      <div class="when">10/2 – 14/2</div>
+      <label class="task"><input type="checkbox" data-id="p5a"><span>Mỗi ngày chạy toàn bài 1 lần. Không thêm nội dung mới</span></label>
+      <label class="task"><input type="checkbox" data-id="p5b"><span>In kịch bản và thẻ gợi nhớ, chuẩn bị danh thiếp</span></label>
+      <label class="task"><input type="checkbox" data-id="p5c"><span>Đêm 13/2 ngủ đủ giấc</span></label>
+      <label class="task"><input type="checkbox" data-id="p5d"><span>🎤 14/2: thuyết trình + giao lưu</span></label>
+    </div>
+  </section>
+
+  <section class="card" id="pitch">
+    <h2>Khung bài pitch (kiểu Nhật)</h2>
+    <ol class="jp">
+      <li>ご挨拶・自己紹介 <span class="vi">Chào hỏi, tự giới thiệu</span></li>
+      <li>課題 <span class="vi">Vấn đề</span></li>
+      <li>解決策 <span class="vi">Giải pháp</span></li>
+      <li>強み・実績 <span class="vi">Thế mạnh, thành tích</span></li>
+      <li>市場 <span class="vi">Thị trường</span></li>
+      <li>収益モデル <span class="vi">Mô hình doanh thu</span></li>
+      <li>今後の計画 <span class="vi">Kế hoạch sắp tới</span></li>
+      <li><b>お願い</b> <span class="vi">Nói rõ muốn người nghe làm gì: đầu tư, hợp tác hay mua hàng</span></li>
+      <li>質疑応答 <span class="vi">Hỏi đáp</span></li>
+    </ol>
+  </section>
+
+  <section class="card" id="books">
+    <h2>Giáo trình và công cụ</h2>
+    <p><b>📘 <a href="mimikara/index.html">Lộ trình 耳から覚える N3 → N2 → N1 (52 ngày, có video và ôn tập)</a></b>: phần ôn ngữ pháp và từ vựng chạy song song, mở bằng <code>mimikara/Mo_trang_hoc.command</code>.</p>
+    <p><b>🎤 <a href="pitch/index.html">Khóa luyện thuyết trình 20 ngày (26/1 → 14/2)</a></b>: kịch bản 20 slide, 27 câu Q&A dự kiến, cách đọc số, câu cứu nguy, 懇親会.</p>
+    <table>
+      <tr><th>Mục đích</th><th>Tài liệu</th><th>Dùng khi nào</th></tr>
+      <tr><td>Ngữ pháp, từ vựng</td><td>日本語総まとめ N2 文法・語彙 (Ask)</td><td>Giai đoạn 1–2</td></tr>
+      <tr><td>Kính ngữ kinh doanh</td><td>しごとの日本語 ビジネスマナー編 hoặc 人を動かす！実戦ビジネス日本語会話 中級</td><td>Giai đoạn 2</td></tr>
+      <tr><td>Luyện nói, ngữ điệu</td><td>シャドーイング 日本語を話そう 中〜上級編 (Kurosio)</td><td>Hằng ngày</td></tr>
+      <tr><td>Kanji</td><td><a href="https://apps.ankiweb.net/" target="_blank">Anki</a> với bộ thẻ tự làm từ kịch bản</td><td>Hằng ngày</td></tr>
+      <tr><td>Phát âm</td><td><a href="https://www.gavo.t.u-tokyo.ac.jp/ojad/" target="_blank">OJAD</a> (dán kịch bản vào để xem ngữ điệu)</td><td>Giai đoạn 3</td></tr>
+      <tr><td>Nghe</td><td>Podcast <i>Nihongo con Teppei</i> · <a href="https://www3.nhk.or.jp/news/easy/" target="_blank">NHK News Web Easy</a> · カンブリア宮殿, ガイアの夜明け (tập về thủy sản)</td><td>Lúc đi đường</td></tr>
+      <tr><td>Người Nhật duyệt, luyện nói cùng</td><td>Đối tác Sora Pax hoặc giáo viên <a href="https://www.italki.com/" target="_blank">italki</a> (4–6 buổi)</td><td>Giai đoạn 2–4</td></tr>
+    </table>
+  </section>
+
+  <section class="card" id="vocab">
+    <h2>Từ vựng ngành cần có trước</h2>
+    <table class="jp">
+      <tr><th>Từ</th><th>Nghĩa</th><th>Từ</th><th>Nghĩa</th></tr>
+      <tr><td><ruby>養殖<rt>ようしょく</rt></ruby></td><td class="vi">nuôi trồng</td><td><ruby>陸上養殖<rt>りくじょうようしょく</rt></ruby></td><td class="vi">nuôi trên cạn</td></tr>
+      <tr><td><ruby>閉鎖循環式<rt>へいさじゅんかんしき</rt></ruby></td><td class="vi">tuần hoàn khép kín (RAS)</td><td>FRP<ruby>水槽<rt>すいそう</rt></ruby></td><td class="vi">bồn FRP</td></tr>
+      <tr><td><ruby>稚魚<rt>ちぎょ</rt></ruby></td><td class="vi">cá giống</td><td><ruby>種苗生産<rt>しゅびょうせいさん</rt></ruby></td><td class="vi">sản xuất con giống</td></tr>
+      <tr><td><ruby>歩留<rt>ぶど</rt></ruby>まり</td><td class="vi">tỷ lệ thành phẩm</td><td><ruby>有毒部位<rt>ゆうどくぶい</rt></ruby></td><td class="vi">bộ phận có độc</td></tr>
+      <tr><td>テトロドトキシン</td><td class="vi">độc tố tetrodotoxin</td><td>ふぐ<ruby>処理<rt>しょり</rt></ruby><ruby>資格<rt>しかく</rt></ruby></td><td class="vi">chứng chỉ xử lý cá nóc</td></tr>
+      <tr><td><ruby>輸入条件<rt>ゆにゅうじょうけん</rt></ruby></td><td class="vi">điều kiện nhập khẩu</td><td><ruby>衛生証明書<rt>えいせいしょうめいしょ</rt></ruby></td><td class="vi">giấy chứng nhận vệ sinh</td></tr>
+      <tr><td>トレーサビリティ</td><td class="vi">truy xuất nguồn gốc</td><td><ruby>販路<rt>はんろ</rt></ruby></td><td class="vi">kênh tiêu thụ</td></tr>
+      <tr><td><ruby>卸売<rt>おろしうり</rt></ruby></td><td class="vi">bán buôn</td><td><ruby>協業<rt>きょうぎょう</rt></ruby></td><td class="vi">hợp tác kinh doanh</td></tr>
+      <tr><td><ruby>出資<rt>しゅっし</rt></ruby></td><td class="vi">góp vốn, đầu tư</td><td><ruby>事業計画<rt>じぎょうけいかく</rt></ruby></td><td class="vi">kế hoạch kinh doanh</td></tr>
+      <tr><td><ruby>収益<rt>しゅうえき</rt></ruby>モデル</td><td class="vi">mô hình doanh thu</td><td><ruby>初期投資<rt>しょきとうし</rt></ruby></td><td class="vi">đầu tư ban đầu</td></tr>
+      <tr><td><ruby>回収期間<rt>かいしゅうきかん</rt></ruby></td><td class="vi">thời gian hoàn vốn</td><td>トラフグ</td><td class="vi">cá nóc hổ</td></tr>
+    </table>
+    <p class="note">Quy định nhập khẩu cá nóc vào Nhật phải kiểm lại với nguồn chính thức trước khi đưa vào slide.</p>
+  </section>
+
+  <section class="card" id="phrases">
+    <h2>Mẫu câu dùng ngay</h2>
+    <h4>Trên sân khấu</h4>
+    <table class="jp">
+      <tr><td>本日はお時間をいただき、ありがとうございます。</td><td class="vi">Cảm ơn quý vị đã dành thời gian hôm nay.</td></tr>
+      <tr><td>弊社は〜を手がけております。</td><td class="vi">Công ty chúng tôi đang làm về ~.</td></tr>
+      <tr><td>〜という課題がございます。そこで弊社は〜</td><td class="vi">Có vấn đề là ~. Vì vậy công ty chúng tôi ~</td></tr>
+      <tr><td>ご質問の意図を確認させていただいてもよろしいでしょうか。</td><td class="vi">Cho phép tôi xác nhận lại ý câu hỏi (để có thêm thời gian nghĩ).</td></tr>
+      <tr><td>確認のうえ、改めてご回答いたします。</td><td class="vi">Tôi xin kiểm tra rồi trả lời lại sau.</td></tr>
+    </table>
+    <h4>Buổi giao lưu (懇親会)</h4>
+    <table class="jp">
+      <tr><td><ruby>頂戴<rt>ちょうだい</rt></ruby>いたします。</td><td class="vi">Khi nhận danh thiếp.</td></tr>
+      <tr><td>どんなお仕事をされているんですか。</td><td class="vi">Anh/chị đang làm công việc gì ạ?</td></tr>
+      <tr><td>なるほど／そうなんですね／へえ、すごいですね</td><td class="vi">相槌: câu đệm giữ nhịp hội thoại</td></tr>
+      <tr><td>すみません、もう一度ゆっくりお願いできますか。</td><td class="vi">Xin lỗi, anh/chị nói chậm lại một lần nữa được không?</td></tr>
+      <tr><td>ぜひ今後ともよろしくお願いいたします。</td><td class="vi">Rất mong được tiếp tục hợp tác.</td></tr>
+      <tr><td>LINE交換してもいいですか。</td><td class="vi">Mình trao đổi LINE được không?</td></tr>
+    </table>
+  </section>
+
+  <section class="card" id="after">
+    <h2>Sau 14/2 · 3 tháng để giao tiếp tự nhiên</h2>
+    <label class="task"><input type="checkbox" data-id="a1"><span>2–3 buổi italki mỗi tuần, chuyển dần sang chủ đề đời thường</span></label>
+    <label class="task"><input type="checkbox" data-id="a2"><span>Mở rộng Anki lên khoảng 1.000 kanji thông dụng (chỉ cần đọc được)</span></label>
+    <label class="task"><input type="checkbox" data-id="a3"><span>Đọc tin ngành thủy sản trên みなと新聞, 日本経済新聞</span></label>
+    <label class="task"><input type="checkbox" data-id="a4"><span>Mục tiêu tháng 5: nói chuyện 30 phút không cần chuẩn bị</span></label>
+    <label class="task"><input type="checkbox" data-id="a5"><span>(Tuỳ chọn) Đăng ký thi lại N2 hoặc thử N1 kỳ tháng 7</span></label>
+  </section>
+
+  <p class="note">Tiến độ được lưu trong trình duyệt đang mở file này. <button id="reset">Xoá tiến độ</button></p>
+</main>
+<script>
+(function(){
+  const KEY='jp-plan-2027-02-14';
+  const st=JSON.parse(localStorage.getItem(KEY)||'{"days":{},"tasks":{}}');
+  const save=()=>{localStorage.setItem(KEY,JSON.stringify(st));stats();};
+  const start=new Date(2026,11,24), end=new Date(2027,1,14);
+  const today=new Date(); today.setHours(0,0,0,0);
+  const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const phaseOf=d=>{const s=fmt(d);if(s<='2026-12-31')return 1;if(s<='2027-01-14')return 2;if(s<='2027-01-31')return 3;if(s<='2027-02-09')return 4;return 5;};
+  const dows=['T2','T3','T4','T5','T6','T7','CN'];
+  document.getElementById('dowRow').innerHTML=dows.map(x=>'<div class="dow">'+x+'</div>').join('');
+  const grid=document.getElementById('calGrid');
+  const pad=(start.getDay()+6)%7;
+  for(let i=0;i<pad;i++){const e=document.createElement('div');e.className='day pad';grid.appendChild(e);}
+  let total=0;
+  for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
+    total++;
+    const k=fmt(d), e=document.createElement('div');
+    e.className='day p'+phaseOf(d)+(st.days[k]?' on':'')+(k===fmt(today)?' today':'')+(k==='2027-02-14'?' event':'');
+    e.innerHTML=d.getDate()+'<small>'+(k==='2027-02-14'?'🎤':(d.getDate()===1||k===fmt(start)?'th'+(d.getMonth()+1):''))+'</small>';
+    e.onclick=()=>{st.days[k]=!st.days[k];if(!st.days[k])delete st.days[k];e.classList.toggle('on');save();};
+    grid.appendChild(e);
+  }
+  document.querySelectorAll('label.task input').forEach(cb=>{
+    const id=cb.dataset.id;cb.checked=!!st.tasks[id];cb.closest('label').classList.toggle('checked',cb.checked);
+    cb.onchange=()=>{st.tasks[id]=cb.checked;if(!cb.checked)delete st.tasks[id];cb.closest('label').classList.toggle('checked',cb.checked);save();};
+  });
+  document.querySelectorAll('.phase').forEach(p=>{
+    const t=fmt(today);if(t>=p.dataset.start&&t<=p.dataset.end){p.classList.add('now');p.querySelector('h3').insertAdjacentHTML('beforeend','<span class="tag">Đang ở đây</span>');}
+  });
+  function stats(){
+    const left=Math.max(0,Math.round((end-today)/864e5));
+    document.getElementById('countdown').textContent=left;
+    const dn=Object.keys(st.days).length, dp=Math.round(dn/total*100);
+    document.getElementById('dayPct').textContent=dn+'/'+total;document.getElementById('dayBar').style.width=dp+'%';
+    const all=document.querySelectorAll('label.task input').length, tn=Object.keys(st.tasks).length, tp=Math.round(tn/all*100);
+    document.getElementById('taskPct').textContent=tp+'%';document.getElementById('taskBar').style.width=tp+'%';
+  }
+  document.getElementById('reset').onclick=()=>{if(confirm('Xoá toàn bộ tiến độ?')){localStorage.removeItem(KEY);location.reload();}};
+  stats();
+})();
+</script>
+</body>
+</html>
